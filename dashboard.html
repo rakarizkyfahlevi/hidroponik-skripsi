@@ -2,17 +2,10 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <style>
-      /* Sembunyikan halaman sampai Firebase memastikan user sudah login */
-      html.sg-auth-pending body { visibility: hidden; }
-    </style>
-    <script>document.documentElement.classList.add("sg-auth-pending");</script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
-    <script>sgRequireAuth("login.html?redirect=dashboard.html");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SmartGarden — IoT Monitoring Sawi</title>
 
@@ -98,32 +91,11 @@
           <span class="logo-text">Smart<em>Garden</em></span>
         </div>
 
-        <!-- USER SIDEBAR -->
-        <div class="sidebar-user">
-          <div class="sidebar-user-avatar">👤</div>
-
-          <div class="sidebar-user-info">
-            <div class="sidebar-user-name" id="sidebarUserName">Pengguna</div>
-
-            <div class="sidebar-user-handle" id="sidebarUserHandle">
-              @pengguna
-            </div>
-          </div>
-        </div>
-
         <ul class="nav-links" id="nav-links">
           <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
           <li><a href="#manual-control" class="nav-link">Manual Control</a></li>
           <li><a href="#garden3d" class="nav-link">3D Garden</a></li>
           <li><a href="#analytics" class="nav-link">Analitik</a></li>
-          <a
-            href="#"
-            id="logoutBtn"
-            class="sidebar-logout"
-            title="Keluar dari akun"
-          >
-            🚪 <span>Keluar</span>
-          </a>
         </ul>
       </nav>
     </div>
@@ -781,8 +753,7 @@
         setTimeout(hide, 8000);
       })();
     </script>
-    <script src="user-info.js?v=20261029c"></script>
-    <script src="dashboard.js?v=20261101e"></script>
+    <script src="dashboard.js?v=20261217a"></script>
     <script>
       // Diagnostik: kalau dashboard.js yang dimuat browser tidak cocok dengan
       // halaman ini (file lama / cache / salah folder), tampilkan peringatan.
