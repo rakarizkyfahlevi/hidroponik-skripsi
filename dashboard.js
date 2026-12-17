@@ -1238,9 +1238,8 @@
      }
    }
 
-   if (typeof sgAuth !== "undefined" && typeof sgDb !== "undefined" && sgDb) {
-  sgAuth.onAuthStateChanged((user) => {
-    if (!user) return;
+   if (typeof sgDb !== "undefined" && sgDb) {
+  (() => {
 
     sgDb.ref(MODE_DB_PATH).on("value", (snapshot) => {
       const mode = snapshot.val();
@@ -1251,7 +1250,7 @@
         applyModeUI("auto");
       }
     });
-  });
+  })();
 }
    if (modeSelect && typeof sgDb !== "undefined" && sgDb) {
   modeSelect.addEventListener("change", async () => {
@@ -1303,10 +1302,9 @@
   }
 
   // Sinkronkan tampilan dengan nilai di database (mis. dibuka dari HP lain,
-  // atau nilai diubah lewat Firebase Console). Dipasang setelah user login.
-  if (typeof sgAuth !== "undefined" && typeof sgDb !== "undefined" && sgDb) {
-    sgAuth.onAuthStateChanged((user) => {
-      if (!user) return;
+  // atau nilai diubah lewat Firebase Console).
+  if (typeof sgDb !== "undefined" && sgDb) {
+    (() => {
       Object.keys(CONTROL_DB_PATHS).forEach((name) => {
         sgDb.ref(CONTROL_DB_PATHS[name]).on(
           "value",
@@ -1314,7 +1312,7 @@
           (err) => console.error("[SmartGarden] Gagal membaca " + name + ":", err),
         );
       });
-    });
+    })();
   }
 
   // Dipanggil dari atribut onchange="" di HTML, jadi harus global
@@ -3221,9 +3219,8 @@
     }
   }
 
-  if (typeof sgAuth !== "undefined" && typeof sgDb !== "undefined" && sgDb) {
-    sgAuth.onAuthStateChanged((user) => {
-      if (!user) return;
+  if (typeof sgDb !== "undefined" && sgDb) {
+    (() => {
       sgDb.ref(SETTINGS_PATH).on(
         "value",
         (snap) => {
@@ -3248,7 +3245,7 @@
         },
         (err) => console.error("[SmartGarden] Gagal membaca pengaturan:", err),
       );
-    });
+    })();
   }
 
   // Menyimpan hasil kalkulasi status terbaru (elemen kartu detailnya sudah
@@ -3745,9 +3742,8 @@
     historyLoading = null;
   }
 
-  if (typeof sgAuth !== "undefined" && typeof sgDb !== "undefined" && sgDb) {
-    sgAuth.onAuthStateChanged(async (user) => {
-      if (!user) return;
+  if (typeof sgDb !== "undefined" && sgDb) {
+    (async () => {
       // Muat riwayat dulu, baru pasang listener live, supaya urutan titik benar.
       await loadHistoryFromFirebase(1);
       sgDb.ref("sensor").on(
@@ -3767,7 +3763,7 @@
         },
         (err) => console.error("[SmartGarden] Gagal membaca data sensor:", err),
       );
-    });
+    })();
   }
 
   // ── Main polling loop ─────────────────────────────────
